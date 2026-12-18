@@ -3821,14 +3821,17 @@ def leer_documento_ocr(archivo, tipo):
     if len(datos) > 5 * 1024 * 1024:
         raise ValueError("La fotografia debe pesar menos de 5 MB.")
 
-    pytesseract.pytesseract.tesseract_cmd = (
-        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-    )
-
-    os.environ["TESSDATA_PREFIX"] = str(
-        Path(os.environ["LOCALAPPDATA"]) /
-        "Tesseract-OCR" / "tessdata"
-    )
+    if os.name == "nt":
+        pytesseract.pytesseract.tesseract_cmd = (
+            r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+        )
+    
+        os.environ["TESSDATA_PREFIX"] = str(
+            Path(os.environ["LOCALAPPDATA"]) /
+            "Tesseract-OCR" / "tessdata"
+        )
+    else:
+        pytesseract.pytesseract.tesseract_cmd = "/usr/bin/tesseract"
 
     try:
         with Image.open(io.BytesIO(datos)) as original:

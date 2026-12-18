@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+__pycache__
+uploads
+documentos
+venv
+.venv
