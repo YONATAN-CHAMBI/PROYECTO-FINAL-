@@ -3882,3 +3882,87 @@ body:has(.mp-cuenta-shell) {
     opacity: .85;
 }
 
+
+/* MUNDOPATITAS - OPTIMIZACION MOVIL */
+
+@media (max-width: 760px) {
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    header nav,
+    #menuPrincipal,
+    .menu-principal,
+    header .menu {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        gap: 4px !important;
+        padding: 8px 6px !important;
+        overflow-x: auto;
+    }
+
+    header nav ul {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        gap: 4px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    header nav a,
+    #menuPrincipal a,
+    .menu-principal a {
+        flex-shrink: 0;
+        font-size: 12px !important;
+        padding: 10px 8px !important;
+        white-space: nowrap;
+        box-shadow: none !important;
+    }
+
+    .portada {
+        height: auto !important;
+        min-height: 0 !important;
+        margin-top: 16px !important;
+        overflow: hidden;
+    }
+
+    .portada-foto {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 5 / 3;
+        overflow: hidden !important;
+    }
+
+    .portada-foto img {
+        position: absolute !important;
+        top: 0 !important;
+        right: 0 !important;
+        left: auto !important;
+        bottom: auto !important;
+        width: 225% !important;
+        height: auto !important;
+        max-width: none !important;
+        transform: none !important;
+    }
+
+    main section {
+        scroll-margin-top: 20px;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
