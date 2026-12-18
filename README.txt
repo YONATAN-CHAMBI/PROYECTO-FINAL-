@@ -20,7 +20,7 @@ Flexbox y Grid: distribucion de componentes.
 Python y Flask: funcionamiento del servidor.
 SQLite: almacenamiento de registros.
 
-El proyecto no utiliza PHP ni JavaScript.
+
 
 3. ARCHIVOS PRINCIPALES
 
