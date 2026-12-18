@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>citas | MundoPatitas</title>
+
+    <link rel="stylesheet" href="assets/css/estilos.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="barra-superior">
+        <div class="contenedor barra-contenido">
+            <span>
+                <i class="fa-solid fa-heart-pulse"></i>
+                Cuidamos a tu mejor amigo
+            </span>
+
+            <a href="contacto.html">Atención al cliente</a>
+        </div>
+    </div>
+
+    <header class="encabezado">
+
+        <div class="contenedor navegacion">
+
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-paw"></i>
+
+                <div>
+                    <h2>Mundo<span>Patitas</span></h2>
+                    <small>Veterinaria &amp; Pet Shop</small>
+                </div>
+            </a>
+
+            <button class="menu-movil" id="menuMovil"
+                    aria-label="Abrir menú" aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <nav id="menuPrincipal">
+
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="tienda.html">Tienda</a>
+                <a href="citas.html" class="seleccionado" aria-current="page">Citas</a>
+                <a href="contacto.html">Contacto</a>
+
+            </nav>
+
+            <div class="acciones">
+
+                <a href="login.html" class="cuenta">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Mi cuenta</span>
+                </a>
+
+                <a href="carrito.html" class="carrito"
+                   aria-label="Carrito de compras">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="acceso">
+
+    <form class="acceso-formulario formulario-estatico"
+          id="formularioCita" method="post">
+
+        <h1>Solicitar una cita</h1>
+
+        <p>Completa los datos para demostrar la solicitud de atención.</p>
+
+        <label for="propietario">Nombre del propietario</label>
+        <input type="text" id="propietario" maxlength="100" required>
+
+        <label for="mascota">Nombre de la mascota</label>
+        <input type="text" id="mascota" maxlength="100" required>
+
+        <label for="especie">Especie</label>
+
+        <select id="especie" required>
+            <option value="">Seleccionar</option>
+            <option>Perro</option>
+            <option>Gato</option>
+            <option>Otro</option>
+        </select>
+
+        <label for="servicio">Servicio veterinario</label>
+
+        <select id="servicio" required>
+            <option value="">Seleccionar servicio</option>
+            <option>Consulta veterinaria</option>
+            <option>Vacunación</option>
+            <option>Desparasitación</option>
+            <option>Baño y peluquería</option>
+            <option>Control preventivo</option>
+        </select>
+
+        <label for="fechaCita">Fecha</label>
+        <input type="date" id="fechaCita" required>
+
+        <label for="hora">Hora preferida</label>
+        <input type="time" id="hora" required>
+
+        <button class="btn" type="submit">
+            Validar solicitud
+        </button>
+
+        <p class="aviso-academico">
+            Formulario de demostración. No confirma una cita real.
+        </p>
+
+        <div id="avisoCita" role="status"></div>
+
+    </form>
+
+</main>
+
+    <footer class="footer">
+
+        <div class="contenedor footer-grid">
+
+            <div>
+                <h2>
+                    <i class="fa-solid fa-paw"></i>
+                    MundoPatitas
+                </h2>
+                <p>Amor, respeto y bienestar para los animales.</p>
+            </div>
+
+            <div>
+                <h3>Conócenos</h3>
+                <a href="index.html">Inicio</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="galeria.html">Galería</a>
+            </div>
+
+            <div>
+                <h3>Servicios</h3>
+                <a href="servicios.html">Veterinaria</a>
+                <a href="tienda.html">Tienda</a>
+                <a href="consejos.html">Consejos</a>
+            </div>
+
+            <div>
+                <h3>Atención al cliente</h3>
+                <a href="contacto.html">Contacto</a>
+                <a href="citas.html" class="seleccionado" aria-current="page">Solicitar cita</a>
+                <a href="login.html">Mi cuenta</a>
+            </div>
+
+        </div>
+
+        <div class="footer-inferior">
+            <p>MundoPatitas | Veterinaria &amp; Pet Shop</p>
+            <p>Desarrollado por Yonatan Ch.</p>
+        </div>
+
+    </footer>
+
+    
+
+</body>
+</html>

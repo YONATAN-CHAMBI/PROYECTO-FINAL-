@@ -1,0 +1,6 @@
+﻿Flask
+Pillow
+pytesseract
+gunicorn
+qrcode
+requests
