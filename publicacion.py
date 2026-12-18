@@ -1,124 +1,50 @@
 ﻿import os
-import io
-import re
-import secrets
+
 import servidor
 
-from flask import request, send_file, abort
-from PIL import Image, ImageDraw, ImageFont
+from flask import request, abort
+
+application = servidor.app
+
+if not os.environ.get("PGHOST"):
+    raise RuntimeError("Falta configurar PostgreSQL.")
+
+application.config.update(
+    SECRET_KEY=os.environ["SECRET_KEY"],
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    DEBUG=False
+)
 
 servidor.inicializar()
 
-app = servidor.app
 
-app.secret_key = (
-    os.environ.get("SECRET_KEY")
-    or secrets.token_hex(32)
-)
+@application.get("/salud-db")
+def salud_db():
 
-lector_original = servidor.leer_documento_ocr
+    servidor.uno("SELECT 1 AS estado")
 
-def lector_demostracion(archivo, tipo):
+    return {
+        "sistema": "MundoPatitas",
+        "base_datos": "PostgreSQL",
+        "estado": "conectado"
+    }
 
-    datos = lector_original(archivo, tipo)
 
-    nombre = " ".join(
-        datos.get("nombre", "").upper().split()
-    )
+@application.before_request
+def proteger_publicacion():
 
-    if not (
-        datos.get("documento") == "00000000"
-        and datos.get("fecha") == "1990-05-10"
-        and nombre == "CARLOS PEREZ LOPEZ"
-    ):
-        raise ValueError(
-            "Utiliza exclusivamente el documento ficticio de demostracion."
-        )
+    if request.path.startswith("/identidad-dni"):
+        abort(404)
 
-    return datos
+    if os.getenv("MODO_PRODUCCION") != "1":
 
-servidor.leer_documento_ocr = lector_demostracion
+        if request.method == "POST":
 
-@app.get("/documento-demo.png")
-def documento_demo():
-
-    imagen = Image.new("RGB", (1600, 850), "white")
-    dibujo = ImageDraw.Draw(imagen)
-
-    fuente = ImageFont.truetype(
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        48
-    )
-
-    textos = [
-        "DOCUMENTO FICTICIO - SIN VALIDEZ",
-        "DNI: 00000000",
-        "APELLIDOS: PEREZ LOPEZ",
-        "NOMBRES: CARLOS",
-        "FECHA DE NACIMIENTO: 10/05/1990"
-    ]
-
-    for i, texto in enumerate(textos):
-        dibujo.text(
-            (60, 60 + i * 130),
-            texto,
-            font=fuente,
-            fill="black"
-        )
-
-    memoria = io.BytesIO()
-
-    imagen.save(memoria, format="PNG")
-    memoria.seek(0)
-
-    return send_file(
-        memoria,
-        mimetype="image/png"
-    )
-
-@app.before_request
-def proteger_demostracion():
-
-    if request.method == "POST" and request.path == "/registro.html":
-
-        correo = request.form.get("correo", "").strip().lower()
-
-        if correo and not correo.endswith("@example.com"):
-            abort(
-                400,
-                description="Utiliza un correo ficticio terminado en @example.com"
-            )
-
-@app.after_request
-def aviso_demostracion(respuesta):
-
-    if (
-        "text/html" in respuesta.content_type
-        and not respuesta.direct_passthrough
-    ):
-
-        html = respuesta.get_data(as_text=True)
-
-        aviso = """
-        <div style="background:#eaf5ec;color:#14532d;
-        padding:12px;text-align:center;font:14px Arial">
-        Demostracion academica. Utiliza solamente datos ficticios.
-        Los registros pueden perderse al reiniciar el servidor.
-        <a href="/documento-demo.png">
-        Descargar documento de prueba
-        </a>
-        </div>
-        """
-
-        html = re.sub(
-            r"(?i)<body\b[^>]*>",
-            lambda coincidencia: coincidencia.group(0) + aviso,
-            html,
-            count=1
-        )
-
-        respuesta.set_data(html)
-
-    return respuesta
-
-application = app
+            if request.path not in (
+                "/acceso-personal.html",
+                "/admin.html",
+                "/logout"
+            ):
+                abort(503)

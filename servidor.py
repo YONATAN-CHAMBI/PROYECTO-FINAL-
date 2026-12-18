@@ -1,3 +1,4 @@
+import os
 import sqlite3
 import secrets
 import re
@@ -37,6 +38,10 @@ app.config.update(
 
 
 def conectar():
+    if os.getenv("PGHOST"):
+        from postgres_db import ConexionPG
+        return ConexionPG()
+
     conexion = sqlite3.connect(BASE, timeout=10)
     conexion.row_factory = sqlite3.Row
     conexion.execute("PRAGMA foreign_keys = ON")
@@ -44,6 +49,11 @@ def conectar():
 
 
 def inicializar():
+    if os.getenv("PGHOST"):
+        from postgres_db import inicializar_postgres
+        inicializar_postgres()
+        return
+
     conexion = conectar()
 
     try:
@@ -205,11 +215,51 @@ def foto():
     else:
         raise ValueError("Solo se permiten imagenes JPG, PNG o WEBP.")
 
+    if os.getenv("PGHOST"):
+        from postgres_db import guardar_foto
+        return guardar_foto(datos, ejecutar, g.usuario)
+
     nombre = "foto_" + secrets.token_hex(16) + extension
 
     (RAIZ / "assets" / "img" / nombre).write_bytes(datos)
 
     return "assets/img/" + nombre
+
+
+@app.get("/fotos/<codigo>")
+def fotografia_guardada(codigo):
+    from flask import Response
+
+    if not os.getenv("PGHOST"):
+        abort(404)
+
+    if not re.fullmatch(r"[a-f0-9]{32}", codigo):
+        abort(404)
+
+    usuario = g.usuario
+    uid = usuario["id"] if usuario else 0
+    personal = bool(
+        usuario and usuario["rol"] in (
+            "administrador", "veterinario"
+        )
+    )
+
+    archivo = uno(
+        """SELECT contenido FROM archivos
+           WHERE id=? AND (
+               publica OR propietario=? OR ?
+           )""",
+        (codigo, uid, personal)
+    )
+
+    if not archivo:
+        abort(404)
+
+    return Response(
+        bytes(archivo["contenido"]),
+        mimetype="image/jpeg",
+        headers={"Cache-Control": "private, no-store"}
+    )
 
 
 NAVEGACION = """
